@@ -1,0 +1,48 @@
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; touch-action: none; }
+#game { position: fixed; inset: 0; }
+#game canvas { display: block; }
+#hint {
+  position: fixed; top: 10px; left: 10px; color: #889; font: 14px sans-serif;
+  pointer-events: none; user-select: none;
+}
+#joystick {
+  position: fixed; left: 30px; bottom: 30px; width: 110px; height: 110px;
+  border-radius: 50%; background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.2);
+  display: none; align-items: center; justify-content: center; touch-action: none;
+}
+#joystick-knob { width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.3); }
+/* Show joystick only on touch devices */
+@media (pointer: coarse) { #joystick { display: flex; } #hint { display: none; } }
+
+#loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #889; font: 18px sans-serif; background: #050a14; z-index: 5; }
+
+#run-btn {
+  position: fixed; right: 30px; bottom: 40px; width: 84px; height: 84px; border-radius: 50%;
+  background: rgba(255,255,255,0.08); border: 2px solid rgba(255,255,255,0.25); color: #cdd;
+  font: bold 16px sans-serif; display: none; align-items: center; justify-content: center;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+#run-btn.active { background: rgba(255,200,100,0.35); }
+@media (pointer: coarse) { #run-btn { display: flex; } }
+
+#vehicle-prompt {
+  position: fixed; left: 50%; bottom: 48px; transform: translateX(-50%);
+  padding: 10px 20px; border-radius: 999px;
+  background: rgba(8, 16, 28, 0.82); border: 1px solid rgba(255, 224, 150, 0.55);
+  color: #ffe8b0; font: 600 15px sans-serif; letter-spacing: 0.3px;
+  pointer-events: none; user-select: none;
+  opacity: 0; transition: opacity 0.2s ease;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+#vehicle-prompt.visible { opacity: 1; }
+@media (pointer: coarse) { #vehicle-prompt { display: none; } }
+
+#enter-btn {
+  position: fixed; right: 30px; bottom: 140px; width: 84px; height: 84px; border-radius: 50%;
+  background: rgba(255, 200, 90, 0.18); border: 2px solid rgba(255, 220, 130, 0.65); color: #ffe8b0;
+  font: bold 14px sans-serif; display: none; align-items: center; justify-content: center;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+#enter-btn.visible { display: flex; }
+@media (pointer: fine) { #enter-btn { display: none !important; } }
